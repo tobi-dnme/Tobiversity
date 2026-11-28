@@ -28,7 +28,9 @@ function App() {
                 <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/my-courses" element={<MyCourses />} />
                 <Route path="/courses" element={<AllCourses />} />
-                <Route path="/courses/new" element={<CourseForm />} />
+                <Route path="/courses/new" element={<CourseForm mode="new" />} />
+                <Route path="/courses/:id/edit" element={<CourseForm mode="edit" />} />
+                <Route path="/courses/:id/delete" element={<CourseForm mode="delete" />} />
                 <Route path="/admin/users" element={<PlaceHolder title="Manage Users" />} />
                 <Route path="/courses/:id" element={<CourseDetailsPage />} />
               </Route>

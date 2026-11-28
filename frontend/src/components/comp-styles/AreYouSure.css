@@ -1,0 +1,56 @@
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.dialog-box {
+  width: 360px;
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.dialog-message {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.dialog-yes,
+.dialog-no {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #1e1e1e;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dialog-yes {
+  background-color: #300000;
+  color: white;
+}
+
+.dialog-no {
+  background-color: white;
+  color: #1e1e1e;
+}
+
+.dialog-yes:disabled,
+.dialog-no:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

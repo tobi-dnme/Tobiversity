@@ -69,6 +69,12 @@
   text-decoration: none;
 }
 
+.cancel-link:hover {
+  background-color: #a70101;
+  border-color: #a70101;
+  color: #ffffff;
+}
+
 .preview-title {
   margin: 0 0 16px 0;
   font-size: 18px;
@@ -84,4 +90,26 @@
   text-decoration: none;
   color: #300000;
   font-weight: bold;
+}
+
+.delete-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #cccccc;
+}
+
+.delete-button {
+  padding: 10px 24px;
+  background-color: white;
+  color: #b00020;
+  border: 2px solid #b00020;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #a70101;
+  border-color: #a70101;
+  color: #ffffff;
 }

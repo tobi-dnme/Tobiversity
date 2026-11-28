@@ -18,8 +18,12 @@ function ManageCourse({ id, title, dateAdded }: ManageCourseProps) {
       </td>
       <td className="table-cell">{addedOn}</td>
       <td className="table-cell">
-        <button className="row-button">Edit</button>
-        <button className="row-button">Delete</button>
+        <Link className="row-button" to={"/courses/" + id + "/edit"}>
+          Edit
+        </Link>
+        <Link className="row-button" to={"/courses/" + id + "/delete"}>
+          Delete
+        </Link>
       </td>
     </tr>
   );

@@ -158,8 +158,12 @@ function CourseDetailsPage() {
             <div className="enrol-panel">
               <h4 className="panel-title">Manage this course</h4>
               <div className="manage-buttons">
-                <button className="manage-button">Edit</button>
-                <button className="manage-button">Delete</button>
+                <Link className="manage-button" to={"/courses/" + course.id + "/edit"}>
+                  Edit
+                </Link>
+                <Link className="manage-button" to={"/courses/" + course.id + "/delete"}>
+                  Delete
+                </Link>
               </div>
             </div>
         }

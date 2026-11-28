@@ -59,3 +59,41 @@ export async function createCourse( title: string, description: string, teacherI
     );
   }
 }
+
+export async function editCourse(
+  courseId: number,
+  title: string,
+  description: string,
+  teacherId: number | null
+) {
+  const body: { title: string; description: string; teacher?: number } = {
+    title: title,
+    description: description,
+  };
+
+  if (teacherId !== null) {
+    body.teacher = teacherId;
+  }
+
+  const response = await client.patch<Course>("/courses/" + courseId + "/", body);
+
+  if (response.status === 200) {
+    return response.data;
+  } else {
+    throw new Error(
+      "Could not update the course (status " + response.status + ")"
+    );
+  }
+}
+
+export async function deleteCourse(courseId: number) {
+  const response = await client.delete("/courses/" + courseId + "/");
+
+  if (response.status === 204) {
+    return;
+  } else {
+    throw new Error(
+      "Could not delete the course (status " + response.status + ")"
+    );
+  }
+}
