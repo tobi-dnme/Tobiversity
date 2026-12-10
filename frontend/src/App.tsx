@@ -11,6 +11,8 @@ import AllCourses from "./pages/AllCourses";
 import CourseDetailsPage from "./pages/CourseDetailsPage";
 import CourseForm from "./pages/CourseForm";
 import ManageUsers from "./pages/ManageUsers";
+import UserForm from "./pages/UserForm";
+
 
 function App() {
   return (
@@ -32,6 +34,8 @@ function App() {
                 <Route path="/courses/:id/edit" element={<CourseForm mode="edit" />} />
                 <Route path="/courses/:id/delete" element={<CourseForm mode="delete" />} />
                 <Route path="/admin/users" element={<ManageUsers />} />
+                <Route path="/admin/users/:id/edit" element={<UserForm mode="edit" />} />
+                <Route path="/admin/users/:id/delete" element={<UserForm mode="delete" />} />
                 <Route path="/courses/:id" element={<CourseDetailsPage />} />
               </Route>
             </Route>

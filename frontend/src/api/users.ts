@@ -46,3 +46,53 @@ export async function getUsers() {
     throw new Error("Could not load users (status " + response.status + ")");
   }
 }
+
+function getGroupId(role: string) {
+  if (role === "teacher") {
+    return 1;
+  } else if (role === "admin") {
+    return 3;
+  } else {
+    return 2;
+  }
+}
+
+export async function getUser(userId: number): Promise<User> {
+  const response = await client.get(`/users/${userId}/`);
+
+  if (response.status === 200) {
+    return response.data;
+  } else {
+    throw new Error("Could not load that user.");
+  }
+}
+
+export async function updateUser(
+  userId: number,
+  username: string,
+  email: string,
+  role: string,
+  courseIds: number[]
+) {
+  const response = await client.patch(`/users/${userId}/`, {
+    username: username,
+    email: email,
+    role: role,
+    groups: [getGroupId(role)],
+    courses: courseIds,
+  });
+
+  if (response.status === 200) {
+    return response.data;
+  } else {
+    throw new Error("Could not save the user.");
+  }
+}
+
+export async function deleteUser(userId: number) {
+  const response = await client.delete(`/users/${userId}/`);
+
+  if (response.status !== 204) {
+    throw new Error("Could not delete the user.");
+  }
+}
