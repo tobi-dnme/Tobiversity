@@ -63,3 +63,22 @@
   color: white;
   font-weight: bold;
 }
+
+/* Media queries */
+@media (max-width: 900px) {
+  .my-course-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .my-course-card {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .my-course-cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -136,6 +136,8 @@
   border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
+  color: #000000;
+  text-decoration: none;
 }
 
 .manage-button:hover {

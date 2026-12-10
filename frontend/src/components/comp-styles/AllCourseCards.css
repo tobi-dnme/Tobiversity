@@ -4,6 +4,7 @@
   gap: 24px;
 }
 
+
 .all-course-card-title {
   font-size: 16px;
 }
@@ -52,4 +53,17 @@
   border-color: #a70101;
   color: white;
   font-weight: bold;
+}
+
+/* Media queries */
+@media (max-width: 900px) {
+  .all-course-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .all-course-cards {
+    grid-template-columns: 1fr;
+  }
 }

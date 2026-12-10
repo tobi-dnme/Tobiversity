@@ -50,3 +50,10 @@
   color: white;
   font-weight: bold;
 }
+
+/* Media query */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+}

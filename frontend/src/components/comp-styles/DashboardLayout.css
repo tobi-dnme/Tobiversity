@@ -7,3 +7,14 @@
   flex: 1;
   padding: 30px;
 }
+
+/* Media Query */
+@media (max-width: 900px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .main-area {
+    padding: 16px;
+  }
+}

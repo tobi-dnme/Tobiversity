@@ -18,3 +18,15 @@
   margin: 4px 0 0 0;
   color: #ffffff;
 }
+
+/* Media queries */
+@media (max-width: 600px) {
+  .welcome-banner {
+    height: 120px;
+    padding-left: 24px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 22px;
+  }
+}

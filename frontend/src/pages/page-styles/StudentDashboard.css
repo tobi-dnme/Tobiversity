@@ -72,3 +72,42 @@
   padding: 30px 20px;
   border-left: 1px solid #300000;
 }
+
+/* Media queries */
+@media (max-width: 900px) {
+  .student-dashboard {
+    flex-direction: column;
+  }
+
+  .main-content,
+  .recent-column,
+  .glance-column {
+    flex: none;
+  }
+
+  .dashboard-columns {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .profile {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 24px;
+    padding: 24px 0 0 0;
+    border-left: none;
+    border-top: 1px solid #300000;
+  }
+
+  .stat-tile-header {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

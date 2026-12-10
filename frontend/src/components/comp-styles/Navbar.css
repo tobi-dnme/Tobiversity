@@ -1,0 +1,37 @@
+.navbar {
+  display: none;
+  background-color: #300000;
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.navbar-logo {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hamburger-button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.navbar-menu {
+  padding: 0 16px 16px 16px;
+}
+
+/* Media Query */
+@media (max-width: 900px) {
+  .navbar {
+    display: block;
+  }
+}

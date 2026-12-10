@@ -50,3 +50,15 @@
   background-color: #a70101;
   color: white;
 }
+
+/* Media queries */
+@media (max-width: 600px) {
+  .course-detail-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .enrol-button {
+    width: 100%;
+  }
+}
