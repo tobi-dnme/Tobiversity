@@ -43,3 +43,23 @@
     text-decoration: none;
     color: inherit;
 }
+
+/* Media queries */
+@media (max-width: 600px) {
+  .manage-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .table-heading,
+  .table-cell {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .row-button {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 4px 12px;
+  }
+}

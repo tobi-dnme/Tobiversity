@@ -26,3 +26,16 @@
 .enrol-link {
   text-decoration: none;
 }
+
+/* Media queries */
+@media (max-width: 600px) {
+  .my-courses-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .enrol {
+    width: 100%;
+  }
+}

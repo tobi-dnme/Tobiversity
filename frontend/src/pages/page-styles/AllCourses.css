@@ -50,3 +50,21 @@
   color: #a70101;
   font-size: 14px;
 }
+
+/* Media queries */
+@media (max-width: 600px) {
+  .all-courses-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .filter-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-button {
+    padding: 6px 14px;
+  }
+}

@@ -33,3 +33,21 @@
   background-color: #a70101;
   color: white;
 }
+
+/* Media queries */
+@media (max-width: 900px) {
+  .search-input {
+    width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    width: 100%;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+  }
+}

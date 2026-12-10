@@ -146,10 +146,6 @@ function CourseDetailsPage() {
           user.role == "teacher" && course.teacher !== user.id &&
             <div className="enrol-panel">
               <h4 className="panel-title">You can not manage this course</h4>
-              <div className="manage-buttons">
-                <button className="manage-button" disabled>Edit</button>
-                <button className="manage-button" disabled>Delete</button>
-              </div>
             </div>
         }
 

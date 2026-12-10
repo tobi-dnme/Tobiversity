@@ -9,8 +9,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import MyCourses from "./pages/MyCourses";
 import AllCourses from "./pages/AllCourses";
 import CourseDetailsPage from "./pages/CourseDetailsPage";
-import PlaceHolder from "./pages/PlaceHolder";
 import CourseForm from "./pages/CourseForm";
+import ManageUsers from "./pages/ManageUsers";
 
 function App() {
   return (
@@ -31,7 +31,7 @@ function App() {
                 <Route path="/courses/new" element={<CourseForm mode="new" />} />
                 <Route path="/courses/:id/edit" element={<CourseForm mode="edit" />} />
                 <Route path="/courses/:id/delete" element={<CourseForm mode="delete" />} />
-                <Route path="/admin/users" element={<PlaceHolder title="Manage Users" />} />
+                <Route path="/admin/users" element={<ManageUsers />} />
                 <Route path="/courses/:id" element={<CourseDetailsPage />} />
               </Route>
             </Route>
