@@ -30,7 +30,7 @@
   width: 90%;
   height: 200px;
   margin-bottom: 32px;
-  background-image: url('src/assets/images/calendar.png');
+  background-image: url('../../assets/images/calendar.png');
   background-size: cover;
   background-position: center;
   align-items: center;
