@@ -17,7 +17,7 @@ import UserForm from "./pages/UserForm";
 function App() {
   return (
     <main>
-      <BrowserRouter> {/* From LogRocket Tutorial 'How to use React Router v7 in React apps' */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}> {/* From LogRocket Tutorial 'How to use React Router v7 in React apps' */}
         <AuthProvider>
           <Routes>
             <Route element={<AuthLayout />}>
