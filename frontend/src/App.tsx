@@ -16,7 +16,7 @@ import UserForm from "./pages/UserForm";
 
 function App() {
   return (
-    <main>
+    <div>
       <BrowserRouter basename={import.meta.env.BASE_URL}> {/* From LogRocket Tutorial 'How to use React Router v7 in React apps' */}
         <AuthProvider>
           <Routes>
@@ -44,7 +44,7 @@ function App() {
           </Routes>
         </AuthProvider>
       </BrowserRouter>
-    </main>
+    </div>
     
   );
 }

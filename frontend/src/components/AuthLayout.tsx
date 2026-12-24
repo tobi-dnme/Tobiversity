@@ -11,9 +11,9 @@ function AuthLayout() {
         <br></br>
         <p>Your courses, all in one place.</p>
       </div>
-      <div className="auth-right">
+      <main className="auth-right">
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 }
