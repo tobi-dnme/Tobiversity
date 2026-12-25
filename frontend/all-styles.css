@@ -718,7 +718,7 @@ color: #1e1e1e;
   margin: 0;
   padding: 0;
   font-family: "Century Gothic", Arial, sans-serif;
-  align-items: right;
+  align-items: flex-end;
 }
 
 .search-form {

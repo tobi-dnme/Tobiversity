@@ -16,9 +16,6 @@ import Confirmation from "../components/Confirmation";
 
 function StudentDashboard() {
   const { user } = useAuth();
-  if (!user) {
-    return null
-  }
 
   const [courses, setCourses] = useState<Course[]>([]);
   const [myCourses, setMyCourses] = useState<Course[]>([])
@@ -102,6 +99,10 @@ function StudentDashboard() {
         return b.id - a.id;
       });
     return newestFirst.slice(0, 3);
+  }
+
+  if (!user) {
+    return null
   }
 
     return (

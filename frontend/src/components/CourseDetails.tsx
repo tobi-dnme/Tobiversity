@@ -4,7 +4,7 @@ import "./comp-styles/CourseDetails.css";
 
 type CourseDetailsProps = {
   courses: Course[];
-  enrolledIds: Number[];
+  enrolledIds: number[];
   onEnrolClick: (courseId: number) => void;
 };
 

@@ -71,6 +71,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
   );
 }
 
+// Fast refresh only matters in development, so keeping the hook beside the provider is fine here.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
 
