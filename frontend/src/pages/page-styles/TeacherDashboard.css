@@ -1,5 +1,6 @@
 .main {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 24px;
@@ -7,15 +8,17 @@
 }
 
 .main > div:first-child {
-  flex: 1;
+  flex: 1 1 680px;
   min-width: 0;
 }
 
 .profile {
-  flex-shrink: 0;
-  width: 250px; 
-  position: sticky;
-  top: 0;
+  flex: 0 0 250px;
+  width: 250px;
+  margin-left: auto;
+  position: static;
+  overflow: visible;
+  max-height: none;
 }
 
 .manage-section {
@@ -61,6 +64,14 @@
 }
 
 /* Media queries */
+@media (max-width: 1180px) {
+  .profile {
+    flex: 1 1 100%;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .main {
     flex-direction: column;

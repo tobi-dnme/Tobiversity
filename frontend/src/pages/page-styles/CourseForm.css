@@ -12,12 +12,25 @@
 
 .course-form-main {
   flex: 2;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .course-form-side {
   flex: 1;
+  min-width: 0;
   padding-left: 32px;
   border-left: 1px solid #cccccc;
+  box-sizing: border-box;
+}
+
+.course-form-main input:not([type="checkbox"]):not([type="radio"]),
+.course-form-main textarea,
+.course-form-main select {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  box-sizing: border-box;
 }
 
 .char-count {
@@ -31,6 +44,7 @@
   height: 200px;
   font-family: inherit;
   resize: vertical;
+  padding-top: 15px;
 }
 
 .teacher-row-header {
@@ -67,6 +81,7 @@
   color: #1e1e1e;
   font-size: 15px;
   text-decoration: none;
+  box-sizing: border-box;
 }
 
 .cancel-link:hover {
@@ -106,6 +121,7 @@
   border-radius: 8px;
   font-size: 14px;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .delete-button:hover {
@@ -124,6 +140,8 @@
   .course-form-main,
   .course-form-side {
     flex: none;
+    width: 100%;
+    min-width: 0;
   }
 
   .course-form-side {
@@ -148,6 +166,8 @@
 
   .form-buttons {
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 12px;
   }
 

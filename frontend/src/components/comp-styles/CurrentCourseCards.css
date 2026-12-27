@@ -34,9 +34,37 @@
   object-fit: cover;
   border: 2px solid #300000;
   border-radius: 8px;
-  
+
 }
 
 .course-card-link{
   text-decoration: none;
+}
+
+/* Media queries */
+@media (max-width: 900px) {
+  .current-courses-grid,
+  .current-course-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .current-course-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .current-course-title,
+  .course-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 76px; /* matches the 3-line height */
+    height: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
 }

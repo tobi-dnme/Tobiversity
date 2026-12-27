@@ -1,11 +1,14 @@
 .dashboard-layout {
   display: flex;
+  align-items: stretch;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .main-area {
-  flex: 1;
-  padding: 30px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 24px 24px 24px 30px;
 }
 
 /* Media Query */

@@ -55,6 +55,19 @@
   font-weight: bold;
 }
 
+.open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background-color: #300000;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+
 /* Media queries */
 @media (max-width: 900px) {
   .all-course-cards {
