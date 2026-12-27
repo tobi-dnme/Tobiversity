@@ -62,9 +62,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 76px; /* matches the 3-line height */
+    min-height: 76px;
     height: 100%;
     text-align: center;
     box-sizing: border-box;
+  }
+}
+
+/* Media queries */
+@media (max-width: 900px) {
+  .current-course-image,
+  .course-card-image,
+  .current-course-card img {
+    height: 50px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }

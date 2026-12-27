@@ -38,21 +38,45 @@
   font-size: 12px;
 }
 
-.all-enrol-button {
+.all-enrol-button,
+.unenroll-button {
   width: 100px;
   height: 32px;
   border-radius: 8px;
-  color: #ffffff;
-  background-color: #300000;
   border: 2px solid #300000;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.all-enrol-button:hover:not(:disabled) {
+.all-enrol-button {
+  color: #ffffff;
+  background-color: #300000;
+}
+
+.unenroll-button {
+  color: #300000;
+  background-color: #ffffff;
+}
+
+.all-enrol-button:hover:not(:disabled),
+.unenroll-button:hover:not(:disabled) {
   background-color: #a70101;
   border-color: #a70101;
-  color: white;
+  color: #ffffff;
   font-weight: bold;
+}
+
+.unenroll-button:visited {
+  color: #300000;
+}
+
+.all-enrol-button:visited {
+  color: #ffffff;
 }
 
 .open-button {
