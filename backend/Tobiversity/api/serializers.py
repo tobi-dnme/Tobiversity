@@ -2,7 +2,6 @@ from rest_framework import serializers
 from .models import Course, User
 
 
-
 class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
@@ -25,8 +24,6 @@ class UserSerializer(serializers.ModelSerializer):
             password=validated_data['password'],
             role=validated_data.get('role', User.STUDENT)
         )
-
-
 
         courses = validated_data.get('courses')
         if courses:

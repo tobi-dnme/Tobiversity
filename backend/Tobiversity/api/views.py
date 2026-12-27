@@ -9,6 +9,7 @@ from rest_framework.permissions import IsAuthenticated
 from .permissions import CoursePermission, UserPermission, IsSelfOrAdmin
 from django.contrib.auth.models import Group
 
+
 # Adapted from Medium article "Setting Up a Django API with Django REST Framework (DRF): A Beginner’s Guide" by Michal Dróżdż
 class CourseView(APIView):
 
@@ -42,7 +43,6 @@ class CourseView(APIView):
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-
     def patch(self, request, pk=None):
         if not pk:
             return Response(
@@ -67,7 +67,6 @@ class CourseView(APIView):
             return Response(serializer.data)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
     def delete(self, request, pk=None):
         if not pk:
@@ -94,7 +93,6 @@ class CourseView(APIView):
         )
 
 
-
 class UserView(APIView):
 
     permission_classes = [IsAuthenticated, UserPermission]  #From DRF Documentation — Authentication: Setting the authentication scheme
@@ -115,7 +113,6 @@ class UserView(APIView):
                 status=status.HTTP_404_NOT_FOUND
                 )
 
-
     def post(self, request):
         serializer = UserSerializer(data=request.data)
 
@@ -124,7 +121,6 @@ class UserView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
     def patch(self, request, pk=None):
         if not pk:
@@ -148,7 +144,6 @@ class UserView(APIView):
             return Response(serializer.data)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
     def delete(self, request, pk=None):
         if not pk:
@@ -193,7 +188,6 @@ class RegisterView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-
 # Adapted from Medium article 'How to Implement Token-Based Authentication in Django REST Framework' by Samuel Getachew.
 class LoginView(APIView):
 
@@ -217,7 +211,6 @@ class LoginView(APIView):
         )
 
 
-
 # Adapted from DEV article 'How to Log Users Out in DRF' by Njoku Samson Ebere.
 class LogoutView(APIView):
 
@@ -229,7 +222,6 @@ class LogoutView(APIView):
             {"message": "See you later, User!"},
             status=status.HTTP_200_OK
         )
-
 
 
 # Adapted from Stack Overflow threads:
@@ -248,7 +240,6 @@ class StudentCourseView(APIView): # Using a ManyToMany relationship
         serializer = CourseSerializer(courses, many=True)
 
         return Response(serializer.data)
-
 
 
 class TeacherCourseView(APIView): # Using a ForeignKey relationship

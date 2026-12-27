@@ -2,9 +2,9 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse, resolve
 from django.contrib.auth.models import Group, Permission
 from rest_framework.authtoken.models import Token
-
 from api.views import CourseView
 from api.models import Course, User
+
 
 # Adapted from Medium tutorial 'Django: How To Set Up Tests And Testing URLs' by Prinsa Joshi.
 class TestUrls(SimpleTestCase):
@@ -49,7 +49,6 @@ class TestCourseViews(TestCase):
         self.token_two = Token.objects.create(user=self.teacher_b)
         self.token_student = Token.objects.create(user=self.student)
 
-
     def test_teacher_cannot_patch_another_teachers_course(self): # VS Generated code
         url = reverse("course_detail", args=[self.course.pk])
 
@@ -63,7 +62,6 @@ class TestCourseViews(TestCase):
         self.assertEqual(response.status_code, 403)
         self.course.refresh_from_db()
         self.assertEqual(self.course.title, "Test Subject")
-
 
     def test_teacher_can_patch_own_course(self): # my own test code
         url = reverse("course_detail", args=[self.course.pk])

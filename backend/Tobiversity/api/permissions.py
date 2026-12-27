@@ -1,5 +1,6 @@
 from rest_framework.permissions import BasePermission, SAFE_METHODS
 
+
 # Adapted from testdriven.io post 'Custom Permission Classes in Django REST Framework' by Špela Giacomelli.
 class CoursePermission(BasePermission):
     def has_permission(self, request, view):
@@ -14,7 +15,6 @@ class CoursePermission(BasePermission):
         perm = needed.get(request.method)
         return bool(perm and request.user.has_perm(perm))
 
-
     def has_object_permission(self, request, view, obj):
 
         if request.method in SAFE_METHODS:
@@ -27,7 +27,6 @@ class CoursePermission(BasePermission):
             return False
 
         return obj.teacher_id == request.user.pk
-
 
 
 # Adapted from GeeksForGeeks tutorial 'Object Level Permissions - Django REST Framework'
@@ -75,7 +74,6 @@ class UserPermission(BasePermission):
         return False
 
 
-
 class IsSelfOrAdmin(BasePermission):
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
@@ -89,4 +87,3 @@ class IsSelfOrAdmin(BasePermission):
             return False
 
         return str(url_id) == str(request.user.pk)
-
