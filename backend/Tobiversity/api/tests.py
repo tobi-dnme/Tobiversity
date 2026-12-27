@@ -27,7 +27,7 @@ class TestCourseViews(TestCase):
         )
 
         student_perms = Permission.objects.filter(
-            content_type__app_label="api", 
+            content_type__app_label="api",
             codename="view_course"
         )
 

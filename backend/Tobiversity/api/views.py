@@ -10,7 +10,7 @@ from .permissions import CoursePermission, UserPermission, IsSelfOrAdmin
 from django.contrib.auth.models import Group
 
 # Adapted from Medium article "Setting Up a Django API with Django REST Framework (DRF): A Beginner’s Guide" by Michal Dróżdż
-class CourseView(APIView): 
+class CourseView(APIView):
 
     permission_classes = [IsAuthenticated, CoursePermission]  #From DRF Documentation — Authentication: Setting the authentication scheme
 
@@ -26,7 +26,7 @@ class CourseView(APIView):
             return Response(serializer.data)
         except Course.DoesNotExist:
             return Response(
-                {"error": "Don't think we have that course here"}, 
+                {"error": "Don't think we have that course here"},
                 status=status.HTTP_404_NOT_FOUND
                 )
 
@@ -35,21 +35,21 @@ class CourseView(APIView):
 
         if serializer.is_valid():
             if request.user.has_perm("api.change_user"):
-                serializer.save()                       
+                serializer.save()
             else:
-                serializer.save(teacher=request.user)  
+                serializer.save(teacher=request.user)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    
+
     def patch(self, request, pk=None):
         if not pk:
             return Response(
                 {"error": "I'm gonna need your Course ID"},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        
+
         try:
             course = Course.objects.get(id=pk)
         except Course.DoesNotExist:
@@ -57,7 +57,7 @@ class CourseView(APIView):
                 {"error": "Don't think we have that course here"},
                 status=status.HTTP_404_NOT_FOUND
             )
-        
+
         self.check_object_permissions(request, course)
 
         serializer = CourseSerializer(course, data=request.data, partial=True)
@@ -111,7 +111,7 @@ class UserView(APIView):
             return Response(serializer.data)
         except User.DoesNotExist:
             return Response(
-                {"error": "That's not a real User"}, 
+                {"error": "That's not a real User"},
                 status=status.HTTP_404_NOT_FOUND
                 )
 
@@ -149,7 +149,7 @@ class UserView(APIView):
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-    
+
     def delete(self, request, pk=None):
         if not pk:
             return Response(
@@ -178,7 +178,7 @@ class RegisterView(APIView):
     def post(self, request):
         serializer = UserSerializer(data=request.data, partial=True)
 
-        if serializer.is_valid(): # From Stack Overflow thread 'Add user to a group at signup in Django' 
+        if serializer.is_valid(): # From Stack Overflow thread 'Add user to a group at signup in Django'
             user = serializer.save(role=User.STUDENT)
             student_group = Group.objects.get(name="Student")
             user.groups.add(student_group)
@@ -232,14 +232,14 @@ class LogoutView(APIView):
 
 
 
-# Adapted from Stack Overflow threads: 
+# Adapted from Stack Overflow threads:
     # - Django filter based in joined table
     # - Filtering data from joining table in Django by foreign key
     # - How to efficiently clear nested many to many relationship in Django.
 class StudentCourseView(APIView): # Using a ManyToMany relationship
 
     permission_classes = [IsAuthenticated, IsSelfOrAdmin]  #From DRF Documentation — Authentication: Setting the authentication scheme
-    
+
     def get(self, request, id):
         joiner = User.courses.through.objects.filter(user_id=id)
         course_ids = joiner.values_list('course_id', flat=True)

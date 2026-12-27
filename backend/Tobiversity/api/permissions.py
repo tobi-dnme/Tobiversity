@@ -16,7 +16,7 @@ class CoursePermission(BasePermission):
 
 
     def has_object_permission(self, request, view, obj):
-        
+
         if request.method in SAFE_METHODS:
             return True
 
@@ -39,7 +39,7 @@ class UserPermission(BasePermission):
 
         if not request.user or not request.user.is_authenticated:
             return False
-                
+
         needed = {
             "GET": "api.view_user",
             "POST": "api.add_user",
@@ -68,9 +68,9 @@ class UserPermission(BasePermission):
         if request.method == "PATCH":
             attempted_fields = set(request.data.keys())
             if attempted_fields & PROTECTED:
-                return False 
-            
-            return True 
+                return False
+
+            return True
 
         return False
 
@@ -90,4 +90,3 @@ class IsSelfOrAdmin(BasePermission):
 
         return str(url_id) == str(request.user.pk)
 
-        
