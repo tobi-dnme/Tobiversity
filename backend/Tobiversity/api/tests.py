@@ -49,7 +49,7 @@ class TestCourseViews(TestCase):
         self.token_two = Token.objects.create(user=self.teacher_b)
         self.token_student = Token.objects.create(user=self.student)
 
-    def test_teacher_cannot_patch_another_teachers_course(self): # VS Generated code
+    def test_teacher_cannot_patch_another_teachers_course(self):  # VS Generated code
         url = reverse("course_detail", args=[self.course.pk])
 
         response = self.client.patch(
@@ -63,7 +63,7 @@ class TestCourseViews(TestCase):
         self.course.refresh_from_db()
         self.assertEqual(self.course.title, "Test Subject")
 
-    def test_teacher_can_patch_own_course(self): # my own test code
+    def test_teacher_can_patch_own_course(self):  # my own test code
         url = reverse("course_detail", args=[self.course.pk])
 
         response = self.client.patch(

@@ -10,10 +10,12 @@ from .permissions import CoursePermission, UserPermission, IsSelfOrAdmin
 from django.contrib.auth.models import Group
 
 
-# Adapted from Medium article "Setting Up a Django API with Django REST Framework (DRF): A Beginner’s Guide" by Michal Dróżdż
+# Adapted from Medium article "Setting Up a Django API with Django REST Framework (DRF): A Beginner’s Guide"
+# by Michal Dróżdż
 class CourseView(APIView):
 
-    permission_classes = [IsAuthenticated, CoursePermission]  #From DRF Documentation — Authentication: Setting the authentication scheme
+    # From DRF Documentation — Authentication: Setting the authentication scheme
+    permission_classes = [IsAuthenticated, CoursePermission]
 
     def get(self, request, pk=None):
         if not pk:
@@ -95,7 +97,8 @@ class CourseView(APIView):
 
 class UserView(APIView):
 
-    permission_classes = [IsAuthenticated, UserPermission]  #From DRF Documentation — Authentication: Setting the authentication scheme
+    # From DRF Documentation — Authentication: Setting the authentication scheme
+    permission_classes = [IsAuthenticated, UserPermission]
 
     def get(self, request, pk=None):
         if not pk:
@@ -173,7 +176,7 @@ class RegisterView(APIView):
     def post(self, request):
         serializer = UserSerializer(data=request.data, partial=True)
 
-        if serializer.is_valid(): # From Stack Overflow thread 'Add user to a group at signup in Django'
+        if serializer.is_valid():  # From Stack Overflow thread 'Add user to a group at signup in Django'
             user = serializer.save(role=User.STUDENT)
             student_group = Group.objects.get(name="Student")
             user.groups.add(student_group)
@@ -228,9 +231,10 @@ class LogoutView(APIView):
     # - Django filter based in joined table
     # - Filtering data from joining table in Django by foreign key
     # - How to efficiently clear nested many to many relationship in Django.
-class StudentCourseView(APIView): # Using a ManyToMany relationship
+class StudentCourseView(APIView):  # Using a ManyToMany relationship
 
-    permission_classes = [IsAuthenticated, IsSelfOrAdmin]  #From DRF Documentation — Authentication: Setting the authentication scheme
+    # From DRF Documentation — Authentication: Setting the authentication scheme
+    permission_classes = [IsAuthenticated, IsSelfOrAdmin]
 
     def get(self, request, id):
         joiner = User.courses.through.objects.filter(user_id=id)
@@ -242,7 +246,7 @@ class StudentCourseView(APIView): # Using a ManyToMany relationship
         return Response(serializer.data)
 
 
-class TeacherCourseView(APIView): # Using a ForeignKey relationship
+class TeacherCourseView(APIView):  # Using a ForeignKey relationship
 
     permission_classes = [IsAuthenticated]
 
