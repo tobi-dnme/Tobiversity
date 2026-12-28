@@ -1,28 +1,51 @@
+.current-courses .course-cards,
 .course-cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
+  justify-items: stretch;
   border-bottom: 1px solid #300000;
+  padding-bottom: 32px;
 }
 
+.current-courses .course-card,
 .course-card {
-  flex: 1;
-  max-width: 25%;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  flex: none;
   text-decoration: none;
 }
 
+.course-card > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  width: 100%;
+}
+
 .course-card-title {
-  margin: 0 0 8px 0;
-  font-size: 14px;
-  border: 2px solid #300000;
-  border-radius: 8px;
-  padding: 8px;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 0 8px 0;
+  padding: 8px;
+  font-size: 14px;
   text-align: center;
   background-color: #300000;
   color: #ffffff;
+  border: 2px solid #300000
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
-.course-card-image{
+.course-card-image {
   background-image: linear-gradient(rgba(99, 58, 58, 0.1), rgba(175, 0, 0, 0.4)),
                     url('../../assets/images/brain.jpg');
   width: 100%;
@@ -30,53 +53,24 @@
   background-size: cover;
   background-position: center;
   display: block;
-  margin-bottom: 32px;
-  object-fit: cover;
   border: 2px solid #300000;
   border-radius: 8px;
-
+  box-sizing: border-box;
 }
 
-.course-card-link{
-  text-decoration: none;
-}
-
-/* Media queries */
 @media (max-width: 900px) {
-  .current-courses-grid,
-  .current-course-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .current-courses .course-cards,
+  .course-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    align-items: stretch;
   }
 
-  .current-course-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .current-course-title,
   .course-card-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: 76px;
-    height: 100%;
-    text-align: center;
-    box-sizing: border-box;
+    font-size: 13px;
   }
-}
 
-/* Media queries */
-@media (max-width: 900px) {
-  .current-course-image,
-  .course-card-image,
-  .current-course-card img {
-    height: 50px;
-    width: 100%;
-    object-fit: cover;
-    object-position: center;
+  .course-card-image {
+    height: 80px;
   }
 }
