@@ -91,7 +91,7 @@ function CourseDetailsPage() {
     setSaving(false);
   }
 
- 
+
   return (
     <div className="course-details-page">
       <div className="course-details-header">
@@ -104,9 +104,9 @@ function CourseDetailsPage() {
       </Link>
 
       <div className="course-details-banner">
-        <h1 className="course-details-title">{course.title}</h1>
+        <h2 className="course-details-title">{course.title}</h2>
       </div>
-      
+
 
       <div className="course-details-data">
         <span>Added {addedOn}</span>
@@ -150,7 +150,7 @@ function CourseDetailsPage() {
         }
 
         {
-          canManage && 
+          canManage &&
             <div className="enrol-panel">
               <h4 className="panel-title">Manage this course</h4>
               <div className="manage-buttons">

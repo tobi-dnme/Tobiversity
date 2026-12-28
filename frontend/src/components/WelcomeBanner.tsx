@@ -7,7 +7,7 @@ type WelcomeBannerProps = {
 function WelcomeBanner({ user }: WelcomeBannerProps) {
   return (
     <div className="welcome-banner">
-      <h1>Welcome Back, {user}!</h1>
+      <h2>Welcome Back, {user}!</h2>
     </div>
   );
 }
