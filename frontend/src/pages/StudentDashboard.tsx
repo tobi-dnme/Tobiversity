@@ -109,13 +109,13 @@ function StudentDashboard() {
       <div className="student-dashboard">
         <div className="main-content">
           <div className="dashboard-header">
-            <h3>Dashboard</h3>
+            <h2>Dashboard</h2>
             <SearchBar />
           </div>
 
           <WelcomeBanner user={String(user.username)} />
           {error && <p className="error-message">{error}</p>}
-      
+
           <div className="current-courses">
             <div className="section-header">
               <h3 className="section-title">Currently Running Courses</h3>
