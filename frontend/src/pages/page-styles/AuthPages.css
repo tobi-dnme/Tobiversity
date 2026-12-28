@@ -39,6 +39,12 @@
   border-radius: 15px;
 }
 
+.register {
+  color: #300000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
 .error-message {
   margin-top: 16px;
   padding: 8px 12px;

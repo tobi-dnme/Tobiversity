@@ -1,4 +1,4 @@
-/* Adapted from LogRocket tutorial: Axios POST requests: Handling errors, authentication, and best practices 
+/* Adapted from LogRocket tutorial: Axios POST requests: Handling errors, authentication, and best practices
 and the 'Navigating' Framework documentation on 'react-router.com'*/
 
 import { useEffect, useState } from "react";
@@ -75,10 +75,10 @@ function LoginPage() {
       </form>
 
       {error && <p className="error-message">{error}</p>}
-      
+
       <br></br>
       <p className="auth-switch">
-        No account yet? <Link to="/register">Register</Link>
+        No account yet? <Link to="/register" className="register">Register</Link>
       </p>
     </div>
   );
