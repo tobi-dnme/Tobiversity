@@ -145,7 +145,7 @@ function UserForm({ mode }: UserFormProps) {
         }}
       >
         <div className="form-field">
-          <label className="form-label">Username</label>
+          <label className="form-label" htmlFor="username">Username</label>
           <input
             className="form-input"
             type="text"
@@ -155,7 +155,7 @@ function UserForm({ mode }: UserFormProps) {
         </div>
 
         <div className="form-field">
-          <label className="form-label">Email</label>
+          <label className="form-label" htmlFor="email">Email</label>
           <input
             className="form-input"
             type="email"
@@ -165,7 +165,7 @@ function UserForm({ mode }: UserFormProps) {
         </div>
 
         <div className="form-field">
-          <label className="form-label">Role</label>
+          <label className="form-label" htmlFor="role">Role</label>
           <select
             className="form-input"
             value={role}
@@ -180,7 +180,7 @@ function UserForm({ mode }: UserFormProps) {
         </div>
 
         <div className="form-field">
-          <label className="form-label">Courses</label>
+          <label className="form-label" htmlFor="courses-button">Courses</label>
           <button
             type="button"
             className="dropdown-button"
