@@ -50,15 +50,18 @@
 
 .course-details-columns {
   display: flex;
+  align-items: flex-start;
   gap: 48px;
 }
 
 .course-details-main {
   flex: 2;
+  min-width: 0;
 }
 
 .course-details-side {
   flex: 1;
+  min-width: 0;
 }
 
 .course-details-heading {

@@ -127,7 +127,7 @@ function CourseDetailsPage() {
           <div className="enrol-panel">
             <h4 className="panel-title">You are enrolled</h4>
               <p className="panel-text">You can find this course in My Courses.</p>
-              <button type="button"className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Leave course"}</button>
+              <button type="button" className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Leave course"}</button>
               <p className="panel-note">Students can leave at any time.</p>
           </div>
         }
@@ -143,7 +143,7 @@ function CourseDetailsPage() {
         }
 
         {
-          user.role == "teacher" && course.teacher !== user.id &&
+          user.role === "teacher" && course.teacher !== user.id &&
             <div className="enrol-panel">
               <h4 className="panel-title">You can not manage this course</h4>
             </div>
