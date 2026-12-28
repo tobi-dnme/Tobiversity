@@ -5,7 +5,7 @@ function AuthLayout() {
   return (
     <div className="auth-layout">
       <div className="auth-left">
-        <h2 className="auth-logo">Tob!vers!ty</h2>
+        <div className="auth-logo">Tob!vers!ty</div>
         <br></br>
         <div className="auth-image"></div>
         <br></br>

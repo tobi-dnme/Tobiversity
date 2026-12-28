@@ -112,13 +112,14 @@ function AllCourses() {
 
       <div className="filter-buttons">
         {isStudent && (
-          <button className={getFilterClass("all")} onClick={() => setFilter("all")}>
+          <button type="button"className={getFilterClass("all")} onClick={() => setFilter("all")}>
             All
           </button>
         )}
 
         {isStudent && (
           <button
+            type="button"
             className={getFilterClass("enrolled")}
             onClick={() => setFilter("enrolled")}
           >
@@ -128,6 +129,7 @@ function AllCourses() {
 
         {isStudent && (
           <button
+            type="button"
             className={getFilterClass("not-enrolled")}
             onClick={() => setFilter("not-enrolled")}
           >

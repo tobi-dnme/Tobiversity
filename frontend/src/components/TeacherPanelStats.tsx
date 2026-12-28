@@ -62,12 +62,14 @@ function TeacherPanelStats() {
 
       <h3 className="quick-actions-title">Quick Actions</h3>
       <button
+        type="button"
         className="quick-new-button"
         onClick={() => navigate("/courses/new")}
       >
         + New Course
       </button>
       <button
+        type="button"
         className="quick-browse-button"
         onClick={() => navigate("/courses")}
       >

@@ -50,12 +50,13 @@ function Navbar() {
   }
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Mobile">
       <div className="navbar-top">
         <Link to="/dashboard" className="navbar-logo">
           Tob!vers!ty
         </Link>
         <button
+          type="button"
           className="hamburger-button"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -85,7 +86,7 @@ function Navbar() {
             </span>
           ))}
 
-          <button className="sidebar-link sidebar-button" onClick={signOut}>
+          <button type="button" className="sidebar-link sidebar-button" onClick={signOut}>
             Logout
           </button>
         </div>

@@ -80,14 +80,14 @@ function TeacherDashboard() {
       <div className="manage-section">
         <div className="section-header">
           <h2 className="section-title">Manage Courses</h2>
-          <button className="new-course-button" onClick={() => navigate("/courses/new")}>
+          <button type="button"className="new-course-button" onClick={() => navigate("/courses/new")}>
             + New Course
           </button>
         </div>
         {!loading && !error && (
           <ManageCourses courses={getTableCourses()} />
         )}
-      </div>  
+      </div>
     </div>
 
     <div className="profile">

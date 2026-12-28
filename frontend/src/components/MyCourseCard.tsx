@@ -30,10 +30,12 @@ function MyCourseCard({
       <p className="my-course-card-description">{TextLimit(description, 90)}</p>
       <div className="enrol-buttons">
         <Link to={"/courses/" + id + "/"}>
-          <button className="open-button">Open</button>
+          <button type="button" className="open-button">
+            Open
+          </button>
         </Link>
         {canLeave && (
-          <button className="unenroll-button" onClick={() => onLeaveClick(id)}>
+          <button type="button" className="unenroll-button" onClick={() => onLeaveClick(id)}>
             Leave
           </button>
         )}

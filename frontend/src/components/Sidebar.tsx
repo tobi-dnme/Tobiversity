@@ -48,8 +48,8 @@ function Sidebar() {
   }
 
   return (
-    <nav className="sidebar">
-      <h2 className="sidebar-logo"><Link to="/dashboard" className="logo-link">Tob!vers!ty</Link></h2>
+    <nav className="sidebar" aria-label="Sidebar">
+      <div className="sidebar-logo"><Link to="/dashboard" className="logo-link">Tob!vers!ty</Link></div>
 
       {links.map((link) => (
         <NavLink key={link.path} to={link.path} end className="sidebar-link sidebar-button">
@@ -63,7 +63,7 @@ function Sidebar() {
         </span>
       ))}
 
-      <button className="sidebar-link sidebar-button" onClick={signOut}>
+      <button type="button" className="sidebar-link sidebar-button" onClick={signOut}>
         Logout
       </button>
     </nav>

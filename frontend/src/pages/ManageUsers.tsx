@@ -47,24 +47,28 @@ function ManageUsers() {
 
       <div className="user-filters">
         <button
+          type="button"
           className={filter === "all" ? "user-filter user-filter-active" : "user-filter"}
           onClick={() => setFilter("all")}>
             All ({users.length})
         </button>
 
         <button
+          type="button"
           className={filter === "student" ? "user-filter user-filter-active" : "user-filter"}
           onClick={() => setFilter("student")}>
             Students
         </button>
 
         <button
+          type="button"
           className={filter === "teacher" ? "user-filter user-filter-active" : "user-filter"}
           onClick={() => setFilter("teacher")}>
             Teachers
         </button>
 
         <button
+          type="button"
           className={filter === "admin" ? "user-filter user-filter-active" : "user-filter"}
           onClick={() => setFilter("admin")}>
            Admins

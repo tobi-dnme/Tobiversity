@@ -18,7 +18,7 @@ function Confirmation({ joined, courseTitle, onClose }: ConfirmationProps) {
         <p className="popup-message">
           You have successfully {action} {courseTitle}.
         </p>
-        <button className="popup-close-button" onClick={onClose}>
+        <button type="button" className="popup-close-button" onClick={onClose}>
           Close
         </button>
       </div>

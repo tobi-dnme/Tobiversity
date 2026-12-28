@@ -32,6 +32,7 @@ function SearchBar() {
         className="search-input"
         type="text"
         placeholder="What you looking for?"
+        aria-label="Search courses"
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)}
       />

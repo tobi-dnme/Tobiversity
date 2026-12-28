@@ -127,7 +127,7 @@ function CourseDetailsPage() {
           <div className="enrol-panel">
             <h4 className="panel-title">You are enrolled</h4>
               <p className="panel-text">You can find this course in My Courses.</p>
-              <button className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Leave course"}</button>
+              <button type="button"className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Leave course"}</button>
               <p className="panel-note">Students can leave at any time.</p>
           </div>
         }
@@ -137,7 +137,7 @@ function CourseDetailsPage() {
           <div className="enrol-panel">
             <h4 className="panel-title">Enrol in this course</h4>
               <p className="panel-text">You are not enrolled yet.</p>
-              <button className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Enrol now"}</button>
+              <button type="button" className="enrol-now-button" onClick={handleEnrolClick}>{saving ? "Saving..." : "Enrol now"}</button>
               <p className="panel-note">Students can leave at any time.</p>
           </div>
         }

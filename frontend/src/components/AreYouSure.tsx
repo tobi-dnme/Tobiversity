@@ -13,10 +13,10 @@ function AreYouSure({ onYes, onNo, message, saving} : AreYouSureProps) {
       <div className="dialog-box" role="dialog">
         <p className="dialog-message">{message}</p>
         <div className="dialog-buttons">
-          <button className="dialog-yes" onClick={onYes} disabled={saving}>
+          <button type="button" className="dialog-yes" onClick={onYes} disabled={saving}>
             {saving ? "Please wait..." : "Yes"}
           </button>
-          <button className="dialog-no" onClick={onNo} disabled={saving}>
+          <button type="button" className="dialog-no" onClick={onNo} disabled={saving}>
             No
           </button>
         </div>
