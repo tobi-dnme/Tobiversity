@@ -148,6 +148,7 @@ function UserForm({ mode }: UserFormProps) {
           <label className="form-label" htmlFor="username">Username</label>
           <input
             className="form-input"
+            id="username"
             type="text"
             value={username}
             onChange={(event) => setUsername(event.target.value)}
@@ -158,6 +159,7 @@ function UserForm({ mode }: UserFormProps) {
           <label className="form-label" htmlFor="email">Email</label>
           <input
             className="form-input"
+            id="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -168,6 +170,7 @@ function UserForm({ mode }: UserFormProps) {
           <label className="form-label" htmlFor="role">Role</label>
           <select
             className="form-input"
+            id="role"
             value={role}
             onChange={(event) => setRole(event.target.value)}
             disabled={isMe}
@@ -182,6 +185,7 @@ function UserForm({ mode }: UserFormProps) {
         <div className="form-field">
           <label className="form-label" htmlFor="courses-button">Courses</label>
           <button
+            id="courses"
             type="button"
             className="dropdown-button"
             onClick={() => setCoursesOpen(!coursesOpen)}
