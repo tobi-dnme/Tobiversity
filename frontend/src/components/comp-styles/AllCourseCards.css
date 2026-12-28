@@ -91,6 +91,30 @@
   text-decoration: none;
 }
 
+.all-courses-grid,
+.course-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: stretch; 
+}
+
+.all-course-card,
+.course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.course-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.course-card-actions {
+  margin-top: auto;
+}
 
 /* Media queries */
 @media (max-width: 900px) {
