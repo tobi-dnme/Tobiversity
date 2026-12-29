@@ -3,7 +3,7 @@ name: Deploy Vite frontend to GitHub Pages
 "on":
   push:
     branches:
-      - frontend
+      - main
   workflow_dispatch:
 
 permissions:
