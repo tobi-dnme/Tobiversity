@@ -108,7 +108,7 @@ function RegisterPage() {
       {error && <p className="error-message">{error}</p>}
 
       <p className="auth-switch">
-        Already registered? <Link to="/login">Log in</Link>
+        Already registered? <Link to="/login" className="register">Log in</Link>
       </p>
     </div>
   );
